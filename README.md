@@ -5,7 +5,7 @@
 المستودع التوثيقي الرسمي لمجموعة الصوتيات القرآنية المفتوحة على Hugging Face:  
 **[huggingface.co/datasets/holool-ai/warsh-quran-ayahs](https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs)**
 
-**164,819 مقطعًا صوتيًا · 549 ساعة · 68 قارئًا · 3,973,244 موضعًا لـ 45 حكمًا تجويديًا**  
+**164,819 مقطعًا صوتيًا · 549 ساعة · 68 قارئًا · 3,972,959 موضعًا لـ 45 حكمًا تجويديًا**  
 بصيغة **FLAC دون فقد (16 كيلوهرتز، قناة واحدة)**، ومحاذاة دقيقة على مستوى **الكلمة والفونيم والحكم التجويدي** برواية **ورش عن نافع (من طريق الأزرق)**.
 
 ## محتويات التوثيق
@@ -58,7 +58,7 @@ loader = DataLoader(stream, batch_size=8, collate_fn=collate)
 
 Official companion documentation repository for the Hugging Face dataset **[holool-ai/warsh-quran-ayahs](https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs)**.
 
-- **Scale**: 164,819 clips · 548.9 hours · 68 reciters · 3,973,244 Tajweed spans across 45 classes.
+- **Scale**: 164,819 clips · 548.9 hours · 68 reciters · 3,972,959 Tajweed spans across 45 classes.
 - **Format**: 16 kHz mono lossless FLAC in 152 Parquet shards (44.23 GB total; metadata-only config ~142 MB).
 - **Unified release**: Published as a single unsplit corpus (`split="train"`) so downstream users define their own speaker or passage partitions.
 - **Reference docs**:
