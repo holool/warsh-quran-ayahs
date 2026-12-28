@@ -2,11 +2,6 @@
 
 # مجموعة آيات القرآن الكريم برواية ورش عن نافع (`warsh-quran-ayahs`)
 
-> [!IMPORTANT]
-> **المجموعة غير متاحة للعموم بعد على Hugging Face.** لن يفتح رابطها ولن تعمل أمثلة التنزيل أدناه حتى يُعلَن نشرها. سنحدّث هذه الصفحة عند النشر.
->
-> **The Hugging Face dataset is not public yet.** [Details in English](#warsh-quran-ayahs--official-documentation)
-
 المستودع التوثيقي الرسمي لمجموعة الصوتيات القرآنية المفتوحة على Hugging Face:  
 **[huggingface.co/datasets/holool-ai/warsh-quran-ayahs](https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs)**
 
@@ -60,9 +55,6 @@ loader = DataLoader(stream, batch_size=8, collate_fn=collate)
 ---
 
 # Warsh Quran Ayahs — Official Documentation
-
-> [!IMPORTANT]
-> **The dataset is not public on Hugging Face yet.** The dataset link and the download examples on this page will not work until it is released. We will update this page when it is.
 
 Official companion documentation repository for the Hugging Face dataset **[holool-ai/warsh-quran-ayahs](https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs)**.
 
