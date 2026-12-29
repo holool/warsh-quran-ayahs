@@ -8,9 +8,6 @@
 **164,819 مقطعًا صوتيًا · 549 ساعة · 68 قارئًا · 3,972,959 موضعًا لـ 45 حكمًا تجويديًا**  
 بصيغة **FLAC دون فقد (16 كيلوهرتز، قناة واحدة)**، ومحاذاة دقيقة على مستوى **الكلمة والفونيم والحكم التجويدي** برواية **ورش عن نافع (من طريق الأزرق)**.
 
-> [!WARNING]
-> **الآيات الطويلة ناقصة في هذا الإصدار.** استُبعدت المقاطع الأطول من 28 ثانية، فلا يوجد أي مقطع لـ **323 آية من أصل 6,236**، ومنها آية الكرسي (2:255) وآية الدَّين (2:282). نعمل على إعداد المقاطع الطويلة لإضافتها.
-
 ## محتويات التوثيق
 
 - [مخطط البيانات والحقول الكامل (`docs/SCHEMA.md`)](docs/SCHEMA.md)
@@ -60,9 +57,6 @@ loader = DataLoader(stream, batch_size=8, collate_fn=collate)
 # Warsh Quran Ayahs — Official Documentation
 
 Official companion documentation repository for the Hugging Face dataset **[holool-ai/warsh-quran-ayahs](https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs)**.
-
-> [!WARNING]
-> **Long ayahs are missing from this version.** Clips longer than 28 seconds were left out, so **323 of the 6,236 ayahs have no clip**, including Ayat al-Kursi (2:255) and 2:282. We are preparing the long clips so they can be added.
 
 - **Scale**: 164,819 clips · 548.9 hours · 68 reciters · 3,972,959 Tajweed spans across 45 classes.
 - **Format**: 16 kHz mono lossless FLAC in 152 Parquet shards (44.23 GB total; metadata-only config ~142 MB).
