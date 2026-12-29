@@ -5,8 +5,10 @@
 المستودع التوثيقي الرسمي لمجموعة الصوتيات القرآنية المفتوحة على Hugging Face:  
 **[huggingface.co/datasets/holool-ai/warsh-quran-ayahs](https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs)**
 
-**164,819 مقطعًا صوتيًا · 549 ساعة · 68 قارئًا · 3,972,959 موضعًا لـ 45 حكمًا تجويديًا**  
+**183,320 مقطعًا صوتيًا · 749 ساعة · 68 قارئًا · 5,239,748 موضعًا لـ 45 حكمًا تجويديًا**  
 بصيغة **FLAC دون فقد (16 كيلوهرتز، قناة واحدة)**، ومحاذاة دقيقة على مستوى **الكلمة والفونيم والحكم التجويدي** برواية **ورش عن نافع (من طريق الأزرق)**.
+
+- **تغطية المصحف**: لكل آية من الآيات الـ 6,236 مقطع واحد على الأقل. لا حدّ أقصى لمدة المقطع (أطول مقطع نحو 208 ثوانٍ)؛ استخدم `duration_ms` لاختيار المقاطع القصيرة.
 
 ## محتويات التوثيق
 
@@ -24,12 +26,12 @@ from datasets import load_dataset
 import torch
 from torch.utils.data import DataLoader
 
-# بثّ المجموعة الكاملة (164,819 مقطعًا دون تقسيم مفروض)
+# بثّ المجموعة الكاملة (183,320 مقطعًا دون تقسيم مفروض)
 ds = load_dataset("holool-ai/warsh-quran-ayahs", split="train", streaming=True)
 ex = next(iter(ds))
 print(ex["id"], ex["text_uthmani_warsh"], ex["words"][0], ex["tajweed_spans"][0])
 
-# تنزيل البيانات الوصفية والمحاذاة فقط (~142 MB)
+# تنزيل البيانات الوصفية والمحاذاة فقط (~196 MB)
 meta = load_dataset("holool-ai/warsh-quran-ayahs", "metadata", split="train")
 reciters = load_dataset("holool-ai/warsh-quran-ayahs", "reciters", split="train")
 
@@ -58,8 +60,9 @@ loader = DataLoader(stream, batch_size=8, collate_fn=collate)
 
 Official companion documentation repository for the Hugging Face dataset **[holool-ai/warsh-quran-ayahs](https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs)**.
 
-- **Scale**: 164,819 clips · 548.9 hours · 68 reciters · 3,972,959 Tajweed spans across 45 classes.
-- **Format**: 16 kHz mono lossless FLAC in 152 Parquet shards (44.23 GB total; metadata-only config ~142 MB).
+- **Scale**: 183,320 clips · 748.8 hours · 68 reciters · 5,239,748 Tajweed spans across 45 classes.
+- **Coverage**: every one of the 6,236 ayahs has at least one clip. There is no maximum clip length (the longest is about 208 s); filter on `duration_ms` if you need short clips.
+- **Format**: 16 kHz mono lossless FLAC in 252 Parquet shards (60.1 GB total; metadata-only config ~196 MB).
 - **Unified release**: Published as a single unsplit corpus (`split="train"`) so downstream users define their own speaker or passage partitions.
 - **Reference docs**:
   - [Full Schema Reference (`docs/SCHEMA.md`)](docs/SCHEMA.md)

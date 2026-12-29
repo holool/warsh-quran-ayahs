@@ -12,8 +12,8 @@
 4. **التقطيع عند حدود الآيات والوصل**: يتم التقطيع حصرًا داخل الوقفات بحيث يبدأ كل مقطع ببداية آية وينتهي بنهاية آية. عند وصل القارئ لآيتين أو أكثر في نفس واحد تُحفَظ الآيات معًا كمقطع وصل (`is_wasl = true`).
 5. **المحاذاة القسرية الفونيمية (40 ميلي ثانية)**: محاذاة الصوت مع التسلسل الفونيمي لرواية ورش (`quranic-phonemizer`, `riwayah="warsh"`) باستخدام نموذج CTC المخصّص لرواية ورش (`Haitam03/warsh-ctc-v2`). في مقاطع الوصل تُولَّد صيغة الوصل الفعلية عند التقاء الآيتين (الإدغام، الإخفاء، الإقلاب، النقل، المدود، التقاء الساكنين) بدل صيغة الوقف.
 6. **ضبط الجودة الصارم**:
-   - معدل الخطأ الفونيمي (`alignment_per`) ≤ **5%** (الوسيط الفعلي للمجموعة المقبولة = **0.0%**، وتطابق تام بنسبة **67%**).
-   - مدة المقطع بين **1.2 ثانية** و**28.0 ثانية**.
+   - معدل الخطأ الفونيمي (`alignment_per`) ≤ **5%** (الوسيط الفعلي للمجموعة المقبولة = **0.0%**، وتطابق تام بنسبة **61%**).
+   - مدة المقطع **1.2 ثانية** على الأقل، دون حدّ أقصى. لا تُستبعَد أي آية بسبب طولها.
    - مستوى الإشارة (`RMS`) ≥ **0.005**.
    - نسبة التشبّع الصوتي (`clipping`) ≤ **1%**.
 
@@ -21,13 +21,14 @@
 
 | البند | العدد |
 |---|---|
-| المقاطع المقبولة نهائيًا | **164,819** مقطعًا (**548.9 ساعة**) |
-| — آية واحدة في نَفَس واحد (`waqf`) | 106,672 |
-| — آية واحدة بوقف داخلي (`waqf_internal`) | 52,362 |
-| — آيات موصولة دون وقف (`wasl`) | 5,785 |
-| المقاطع المستبعَدة بالمدة (> 28s أو < 1.2s) | 18,824 |
-| المقاطع المستبعَدة بمعدل الخطأ (`PER > 5%`) | 10,224 |
-| المقاطع المستبعَدة بالتشبّع الصوتي | 6,151 |
+| المقاطع المقبولة نهائيًا | **183,320** مقطعًا (**748.8 ساعة**) |
+| — آية واحدة في نَفَس واحد (`waqf`) | 107,049 |
+| — آية واحدة بوقف داخلي (`waqf_internal`) | 69,005 |
+| — آيات موصولة دون وقف (`wasl`) | 7,266 |
+| المقاطع المستبعَدة لقِصرها (< 1.2s) | 25 |
+| الآيات المغطّاة | **6,236 من 6,236** |
+| المقاطع المستبعَدة بمعدل الخطأ (`PER > 5%`) | 10,195 |
+| المقاطع المستبعَدة بالتشبّع الصوتي | 6,513 |
 | أخطاء محاذاة مستبعَدة | 23 |
 | ملفات تالفة أو صامتة | 0 |
 
@@ -37,10 +38,10 @@
 
 | التصنيف | الوصف | عدد القرّاء | عدد المقاطع |
 |---|---|---:|---:|
-| `qasr_2` | قصر البدل (حركتان) | 20 | 61,044 |
-| `tawassut_4` | توسط البدل (4 حركات) | 1 | 300 |
-| `ishbaa_6` | إشباع البدل (6 حركات) | 38 | 102,898 |
-| `unknown` | عدد عينات غير كافٍ للتصنيف | 9 | 577 |
+| `qasr_2` | قصر البدل (حركتان) | 20 | 66,486 |
+| `tawassut_4` | توسط البدل (4 حركات) | 1 | 305 |
+| `ishbaa_6` | إشباع البدل (6 حركات) | 38 | 115,951 |
+| `unknown` | عدد عينات غير كافٍ للتصنيف | 9 | 578 |
 
 </div>
 
@@ -53,4 +54,5 @@
 3. **Mushaf Text Alignment**: Quran ASR transcription (`tarteel-ai/whisper-base-ar-quran`) matched against KFGQPC Warsh Uthmani text (v05).
 4. **Ayah & *Waṣl* Boundary Slicing**: Cuts occur strictly inside natural reciter pauses at ayah boundaries; consecutive ayahs recited in a single breath remain together as `is_wasl = true`.
 5. **Warsh Phoneme Forced Alignment**: 40 ms frame forced alignment using `Haitam03/warsh-ctc-v2` against canonical `quranic-phonemizer` (`riwayah="warsh"`) phonemes, applying full connected *waṣl* phonology across inter-ayah junctions.
-6. **Quality Verification**: Strict acceptance criteria (`PER ≤ 5%`, `1.2–28.0 s`, `RMS ≥ 0.005`, `clipping ≤ 1%`), achieving **0.0% median PER** and **67% exact zero-error phoneme match** across all 164,819 retained clips.
+6. **Quality Verification**: Strict acceptance criteria (`PER ≤ 5%`, at least `1.2 s` with no maximum length, `RMS ≥ 0.005`, `clipping ≤ 1%`), achieving **0.0% median PER** and **61% exact zero-error phoneme match** across all 183,320 retained clips. Every one of the 6,236 ayahs is covered.
+7. **Pauses and repeats**: When a reciter pauses inside an ayah and repeats some words, `words` and `phonemes` follow the audio and `has_repeat = true`. For 64 clips of nine hard-to-align ayahs, the text at the pause may use the pausal form of the word.

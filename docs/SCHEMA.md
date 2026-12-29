@@ -3,8 +3,8 @@
 # مخطط البيانات والحقول (`SCHEMA.md`)
 
 تتوفّر المجموعة في ثلاثة تكوينات Parquet متطابقة الصفوف على Hugging Face (`holool-ai/warsh-quran-ayahs`):
-- **`default`**: الصوت الكامل (16 كيلوهرتز FLAC دون فقد) + جميع حقول المحاذاة والأحكام (164,819 صفًا في 152 ملف Parquet، بحجم 44.23 غيغابايت).
-- **`metadata`**: الصفوف والحقول نفسها دون العمود الصوتي `audio` (164,819 صفًا، بحجم ~142 ميغابايت).
+- **`default`**: الصوت الكامل (16 كيلوهرتز FLAC دون فقد) + جميع حقول المحاذاة والأحكام (183,320 صفًا في 252 ملف Parquet، بحجم 60.1 غيغابايت).
+- **`metadata`**: الصفوف والحقول نفسها دون العمود الصوتي `audio` (183,320 صفًا، بحجم ~196 ميغابايت).
 - **`reciters`**: سجل واحد لكل قارئ من القرّاء الـ 68 مع إحصاءاته التفصيلية وبيانات المصدر.
 
 ## الحقول الكاملة لكل مقطع
@@ -32,8 +32,8 @@
 | `text_uthmani_warsh` | `string` | KFGQPC Warsh Uthmani text (joined with a space for *waṣl* clips) | النص العثماني لرواية ورش من مجمع الملك فهد |
 | `is_wasl` | `bool` | `true` when the reciter joined two or more ayahs continuously without pausing | `true` عند وصل آيتين أو أكثر دون وقف |
 | `segment_type` | `string` | `waqf` (single breath), `waqf_internal` (ayah with internal breath pause), or `wasl` (joined ayahs) | نوع المقطع (`waqf` أو `waqf_internal` أو `wasl`) |
-| `has_repeat` | `bool` | `true` in *waṣl* clips where the reciter paused and repeated from an earlier word (`phonemes`/`words` follow spoken audio) | `true` عند تكرار كلمة أو أكثر في مقاطع الوصل |
-| `duration_ms` | `float` | Exact clip duration in milliseconds (`1,200`–`28,000 ms`) | مدة المقطع بالميلي ثانية |
+| `has_repeat` | `bool` | `true` when the reciter paused and repeated from an earlier word, in *waṣl* or `waqf_internal` clips (`phonemes`/`words` follow spoken audio) | `true` عند تكرار كلمة أو أكثر بعد الوقف، في مقاطع الوصل أو `waqf_internal` |
+| `duration_ms` | `float` | Exact clip duration in milliseconds (minimum `1,200 ms`, no maximum; the longest clip is about 208 s) | مدة المقطع بالميلي ثانية |
 | `alignment_per` | `float` | Audio-only phoneme error rate against canonical Warsh phonemes (`0.0`–`0.05`) | معدل الخطأ الفونيمي بين التعرّف الصوتي والتسلسل المرجعي (≤ 5%) |
 | `local_short_vowel_ms` | `float` | Median short-vowel duration in the clip (reference unit for converting ms to *ḥarakāt*) | وسيط مدة الحركة القصيرة في المقطع لتحويل الملي ثانية إلى حركات |
 | `phonemes` | `list[string]` | Canonical Warsh IPA-like phoneme sequence | التسلسل الفونيمي الكامل لرواية ورش |
@@ -46,4 +46,4 @@
 ## Technical Notes
 
 - **Ayah numbering**: Uses the 6,236-ayah Kufi numbering paired with KFGQPC Warsh Uthmani text (v05) for interoperability with standard Quran benchmarks and tooling.
-- **Speaker-disjoint partitioning**: The dataset is served as one unified split (`split="train"`, 164,819 clips). Users who want a pre-validated speaker-disjoint benchmark can filter on the `split` column (56 / 6 / 6 reciters, zero speaker overlap) or define their own partition by `reciter_id`.
+- **Speaker-disjoint partitioning**: The dataset is served as one unified split (`split="train"`, 183,320 clips). Users who want a pre-validated speaker-disjoint benchmark can filter on the `split` column (56 / 6 / 6 reciters, zero speaker overlap) or define their own partition by `reciter_id`.
